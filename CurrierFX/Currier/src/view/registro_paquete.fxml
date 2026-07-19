@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.RegistroPaqueteController">
+   <center>
+      <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="10.0">
+         <children>
+            <Label fx:id="lblTitulo" text="REGISTRO DE PAQUETES">
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               <font>
+                  <Font name="System Bold" size="29.0" />
+               </font>
+            </Label>
+            <TextField fx:id="txtCodigo" alignment="TOP_LEFT" prefHeight="25.0" prefWidth="23.0" />
+            <TextField fx:id="txtDestinatario" alignment="TOP_LEFT" />
+            <TextField fx:id="txtPeso" alignment="TOP_LEFT" minWidth="-Infinity" />
+            <ComboBox fx:id="cmbDestino" prefHeight="25.0" prefWidth="177.0" promptText="Seleccione el destino" />
+            <HBox alignment="CENTER" prefHeight="17.0" prefWidth="600.0" spacing="20.0">
+               <children>
+                  <Button fx:id="btGuardar" mnemonicParsing="false" onAction="#guardarPaquete" text="Guardar" />
+                  <Button fx:id="btCargar" mnemonicParsing="false" onAction="#cargarDestinos" text="Cargar" />
+               </children>
+            </HBox>
+            <ProgressBar fx:id="progresoBar" prefWidth="200.0" progress="0.0" />
+            <Label fx:id="lblMensaje" text="Esperando informacion..." />
+         </children>
+      </VBox>
+   </center>
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+          <Menu mnemonicParsing="false" text="Archivos">
+            <items>
+                  <MenuItem mnemonicParsing="false" onAction="#ventanaRegistroPaquetes" text="Registrar paquete" />
+              <MenuItem mnemonicParsing="false" onAction="#ventanaRegistroDestinos" text="Registrar Destino" />
+                  <MenuItem mnemonicParsing="false" onAction="#ventanaConsultaPaquetes" text="Consultar Paquetes" />
+                  <MenuItem mnemonicParsing="false" onAction="#ventanaConsultaDestinos" text="Consultar Destinos" />
+                  <MenuItem mnemonicParsing="false" onAction="#salir" text="Salir" />
+            </items>
+          </Menu>
+            <Menu mnemonicParsing="false" text="Procesos">
+              <items>
+                <MenuItem mnemonicParsing="false" onAction="#guardarPaquete" text="Demostrar uso de Thread Platform.runLater" />
+              </items>
+            </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+</BorderPane>
